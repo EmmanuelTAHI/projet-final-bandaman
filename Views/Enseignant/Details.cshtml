@@ -1,0 +1,79 @@
+@model pySeance7TAHI.Models.Enseignant
+
+@{
+    ViewData["Title"] = "Détails de l'Enseignant";
+}
+
+<h1>Détails de l'Enseignant</h1>
+
+<div>
+    <h4>Enseignant</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensMatricule)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensMatricule)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensNom)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensNom)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensPrenom)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensPrenom)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensEmail)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensEmail)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensTelephone)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensTelephone)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensSpecialite)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensSpecialite)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensGrade)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensGrade)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensDateEmbauche)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensDateEmbauche)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensActif)
+        </dt>
+        <dd class = "col-sm-10">
+            @if (Model.ensActif)
+            {
+                <span class="badge bg-success">Actif</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Inactif</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.ensMatricule" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>

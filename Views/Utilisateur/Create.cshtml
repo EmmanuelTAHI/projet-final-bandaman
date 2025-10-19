@@ -1,0 +1,54 @@
+﻿@model pySeance7TAHI.Models.Utilisateur
+
+<h2>Créer un utilisateur</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="UtilisateurId"></label>
+        <input asp-for="UtilisateurId" class="form-control" />
+        <span asp-validation-for="UtilisateurId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserLogin"></label>
+        <input asp-for="UserLogin" class="form-control" />
+        <span asp-validation-for="UserLogin" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserPassword"></label>
+        <input asp-for="UserPassword" type="password" class="form-control" />
+        <span asp-validation-for="UserPassword" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserName"></label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserSurname"></label>
+        <input asp-for="UserSurname" class="form-control" />
+        <span asp-validation-for="UserSurname" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserPhotoUrl"></label>
+        <input asp-for="UserPhotoUrl" class="form-control" />
+        <span asp-validation-for="UserPhotoUrl" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ModifUser"></label>
+        <input asp-for="ModifUser" class="form-control" />
+        <span asp-validation-for="ModifUser" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,101 @@
+@model pySeance7TAHI.Models.Paiement
+
+@{
+    ViewData["Title"] = "Supprimer le Paiement";
+}
+
+<h1>Supprimer le Paiement</h1>
+
+<h3>Êtes-vous sûr de vouloir supprimer ce paiement ?</h3>
+<div>
+    <h4>Paiement</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.inscription_id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.inscription_id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.montant)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.montant)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.type_paiement)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.type_paiement))
+            {
+                @Html.DisplayFor(model => model.type_paiement)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.mode_paiement)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.mode_paiement))
+            {
+                @Html.DisplayFor(model => model.mode_paiement)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.date_paiement)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.date_paiement)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.statut)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.statut))
+            {
+                @if (Model.statut == "Confirmé")
+                {
+                    <span class="badge bg-success">@Model.statut</span>
+                }
+                else if (Model.statut == "En attente")
+                {
+                    <span class="badge bg-warning">@Model.statut</span>
+                }
+                else if (Model.statut == "Annulé")
+                {
+                    <span class="badge bg-danger">@Model.statut</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">@Model.statut</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Non défini</span>
+            }
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+
+

@@ -1,0 +1,156 @@
+@model pySeance7TAHI.Models.Paiement
+
+@{
+    ViewData["Title"] = "Détails du Paiement";
+}
+
+<h1>Détails du Paiement</h1>
+
+<div>
+    <h4>Paiement</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.inscription_id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.inscription_id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.montant)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.montant)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.type_paiement)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.type_paiement))
+            {
+                @Html.DisplayFor(model => model.type_paiement)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.mode_paiement)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.mode_paiement))
+            {
+                @Html.DisplayFor(model => model.mode_paiement)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.date_paiement)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.date_paiement)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.numero_recu)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.numero_recu))
+            {
+                @Html.DisplayFor(model => model.numero_recu)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.banque)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.banque))
+            {
+                @Html.DisplayFor(model => model.banque)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.reference_transaction)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.reference_transaction))
+            {
+                @Html.DisplayFor(model => model.reference_transaction)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.statut)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.statut))
+            {
+                @if (Model.statut == "Confirmé")
+                {
+                    <span class="badge bg-success">@Model.statut</span>
+                }
+                else if (Model.statut == "En attente")
+                {
+                    <span class="badge bg-warning">@Model.statut</span>
+                }
+                else if (Model.statut == "Annulé")
+                {
+                    <span class="badge bg-danger">@Model.statut</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">@Model.statut</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Non défini</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.observations)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.observations))
+            {
+                @Html.DisplayFor(model => model.observations)
+            }
+            else
+            {
+                <span class="text-muted">Aucune observation</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.date_creation)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.date_creation)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>
+
+

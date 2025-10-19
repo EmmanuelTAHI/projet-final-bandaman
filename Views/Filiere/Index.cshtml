@@ -1,0 +1,54 @@
+@model IEnumerable<pySeance7TAHI.Models.Filiere>
+
+@{
+    ViewData["Title"] = "Liste des Filières";
+}
+
+<h1>Liste des Filières</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouvelle Filière</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.filiCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.filiDesignation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.filiDescription)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.filiCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.filiDesignation)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.filiDescription))
+                {
+                    @Html.DisplayFor(modelItem => item.filiDescription)
+                }
+                else
+                {
+                    <span class="text-muted">Aucune description</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.filiCode" class="btn btn-sm btn-warning">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.filiCode" class="btn btn-sm btn-info">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.filiCode" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

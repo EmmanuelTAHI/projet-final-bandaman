@@ -1,0 +1,93 @@
+@model pySeance7TAHI.Models.Soutenance
+
+@{
+    ViewData["Title"] = "Supprimer la Soutenance";
+}
+
+<h1>Supprimer la Soutenance</h1>
+
+<h3>Êtes-vous sûr de vouloir supprimer cette soutenance ?</h3>
+<div>
+    <h4>Soutenance</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.etuMatricule)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.etuMatricule)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.titreMemoire)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.titreMemoire)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.dateSoutenance)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.dateSoutenance)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.heureDebut)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.heureDebut)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.heureFin)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.heureFin)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ensMatriculePresident)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ensMatriculePresident)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.statut)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.statut))
+            {
+                @if (Model.statut == "Réalisé")
+                {
+                    <span class="badge bg-success">@Model.statut</span>
+                }
+                else if (Model.statut == "Programmé")
+                {
+                    <span class="badge bg-warning">@Model.statut</span>
+                }
+                else if (Model.statut == "Annulé")
+                {
+                    <span class="badge bg-danger">@Model.statut</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">@Model.statut</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Non défini</span>
+            }
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+
+

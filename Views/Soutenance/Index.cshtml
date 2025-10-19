@@ -1,0 +1,47 @@
+@model IEnumerable<pySeance7TAHI.Models.Soutenance>
+
+@{
+    ViewData["Title"] = "Liste des Soutenances";
+}
+
+<h1>Liste des Soutenances</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouvelle Soutenance</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Étudiant</th>
+            <th>Titre Mémoire</th>
+            <th>Date</th>
+            <th>Heure</th>
+            <th>Salle</th>
+            <th>Président</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Etudiant.etuNom) @Html.DisplayFor(modelItem => item.Etudiant.etuPrenom)</td>
+            <td>@Html.DisplayFor(modelItem => item.titreMemoire)</td>
+            <td>@item.dateSoutenance.ToString("dd/MM/yyyy")</td>
+            <td>@item.heureDebut.ToString(@"hh\:mm") - @item.heureFin.ToString(@"hh\:mm")</td>
+            <td>@Html.DisplayFor(modelItem => item.salle)</td>
+            <td>@Html.DisplayFor(modelItem => item.President.ensNom)</td>
+            <td>
+                <span class="badge @(item.statut == "Réalisé" ? "bg-success" : item.statut == "Programmé" ? "bg-warning" : "bg-danger")">
+                    @Html.DisplayFor(modelItem => item.statut)
+                </span>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

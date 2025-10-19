@@ -1,0 +1,122 @@
+@model pySeance7TAHI.Models.Absence
+
+@{
+    ViewData["Title"] = "Détails de l'Absence";
+}
+
+<h1>Détails de l'Absence</h1>
+
+<div>
+    <h4>Absence</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.etuMatricule)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.etuMatricule)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.coursId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.coursId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.dateAbsence)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.dateAbsence)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.typeAbsence)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.typeAbsence))
+            {
+                @Html.DisplayFor(model => model.typeAbsence)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.motif)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.motif))
+            {
+                @Html.DisplayFor(model => model.motif)
+            }
+            else
+            {
+                <span class="text-muted">Aucun motif</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.justificatif)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.justificatif))
+            {
+                @Html.DisplayFor(model => model.justificatif)
+            }
+            else
+            {
+                <span class="text-muted">Aucun justificatif</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.absenceJustifiee)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.absenceJustifiee)
+            {
+                <span class="badge bg-success">Justifiée</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Non justifiée</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifUser)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.modifUser))
+            {
+                @Html.DisplayFor(model => model.modifUser)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifDate)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.modifDate.HasValue)
+            {
+                @Html.DisplayFor(model => model.modifDate)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>
+
+

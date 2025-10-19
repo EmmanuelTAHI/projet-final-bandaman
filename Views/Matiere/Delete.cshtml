@@ -1,0 +1,51 @@
+@model pySeance7TAHI.Models.Matiere
+
+@{
+    ViewData["Title"] = "Supprimer la Matière";
+}
+
+<h1>Supprimer la Matière</h1>
+
+<h3>Êtes-vous sûr de vouloir supprimer cette matière ?</h3>
+<div>
+    <h4>Matière</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matCode)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matCode)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matDesignation)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matDesignation)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matCoefficient)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matCoefficient)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matVolumeHoraire)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matVolumeHoraire)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ClasseNiveau)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ClasseNiveau.classeDesignation)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="matCode" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>

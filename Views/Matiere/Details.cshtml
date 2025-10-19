@@ -1,0 +1,67 @@
+@model pySeance7TAHI.Models.Matiere
+
+@{
+    ViewData["Title"] = "Détails de la Matière";
+}
+
+<h1>Détails de la Matière</h1>
+
+<div>
+    <h4>Matière</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matCode)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matCode)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matDesignation)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matDesignation)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matDescription)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matDescription)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matCoefficient)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matCoefficient)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matVolumeHoraire)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.matVolumeHoraire)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ClasseNiveau)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ClasseNiveau.classeDesignation)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.matActif)
+        </dt>
+        <dd class = "col-sm-10">
+            @if (Model.matActif)
+            {
+                <span class="badge bg-success">Actif</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Inactif</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.matCode" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>

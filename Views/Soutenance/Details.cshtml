@@ -1,0 +1,220 @@
+@model pySeance7TAHI.Models.Soutenance
+
+@{
+    ViewData["Title"] = "Détails de la Soutenance";
+}
+
+<h1>Détails de la Soutenance</h1>
+
+<div>
+    <h4>Soutenance</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.etuMatricule)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.etuMatricule)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.titreMemoire)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.titreMemoire)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.descriptionMemoire)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.descriptionMemoire))
+            {
+                @Html.DisplayFor(model => model.descriptionMemoire)
+            }
+            else
+            {
+                <span class="text-muted">Aucune description</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.dateSoutenance)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.dateSoutenance)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.heureDebut)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.heureDebut)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.heureFin)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.heureFin)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.salle)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.salle))
+            {
+                @Html.DisplayFor(model => model.salle)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ensMatriculePresident)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ensMatriculePresident)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ensMatriculeRapporteur1)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.ensMatriculeRapporteur1))
+            {
+                @Html.DisplayFor(model => model.ensMatriculeRapporteur1)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ensMatriculeRapporteur2)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.ensMatriculeRapporteur2))
+            {
+                @Html.DisplayFor(model => model.ensMatriculeRapporteur2)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.noteSoutenance)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.noteSoutenance.HasValue)
+            {
+                @Html.DisplayFor(model => model.noteSoutenance)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.noteMemoire)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.noteMemoire.HasValue)
+            {
+                @Html.DisplayFor(model => model.noteMemoire)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.noteFinale)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.noteFinale.HasValue)
+            {
+                @Html.DisplayFor(model => model.noteFinale)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.statut)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.statut))
+            {
+                @if (Model.statut == "Réalisé")
+                {
+                    <span class="badge bg-success">@Model.statut</span>
+                }
+                else if (Model.statut == "Programmé")
+                {
+                    <span class="badge bg-warning">@Model.statut</span>
+                }
+                else if (Model.statut == "Annulé")
+                {
+                    <span class="badge bg-danger">@Model.statut</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">@Model.statut</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Non défini</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.observations)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.observations))
+            {
+                @Html.DisplayFor(model => model.observations)
+            }
+            else
+            {
+                <span class="text-muted">Aucune observation</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifUser)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.modifUser))
+            {
+                @Html.DisplayFor(model => model.modifUser)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifDate)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.modifDate.HasValue)
+            {
+                @Html.DisplayFor(model => model.modifDate)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>
+
+

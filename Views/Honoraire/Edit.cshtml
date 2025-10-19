@@ -1,0 +1,120 @@
+@model pySeance7TAHI.Models.Honoraire
+
+@{
+    ViewData["Title"] = "Modifier l'Honoraire";
+}
+
+<h1>Modifier l'Honoraire</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="ensMatricule" class="control-label"></label>
+                        <input asp-for="ensMatricule" class="form-control" />
+                        <span asp-validation-for="ensMatricule" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="anAcadem" class="control-label"></label>
+                        <input asp-for="anAcadem" class="form-control" />
+                        <span asp-validation-for="anAcadem" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="mois" class="control-label"></label>
+                        <select asp-for="mois" class="form-control">
+                            <option value="">Sélectionner un mois</option>
+                            <option value="1">Janvier</option>
+                            <option value="2">Février</option>
+                            <option value="3">Mars</option>
+                            <option value="4">Avril</option>
+                            <option value="5">Mai</option>
+                            <option value="6">Juin</option>
+                            <option value="7">Juillet</option>
+                            <option value="8">Août</option>
+                            <option value="9">Septembre</option>
+                            <option value="10">Octobre</option>
+                            <option value="11">Novembre</option>
+                            <option value="12">Décembre</option>
+                        </select>
+                        <span asp-validation-for="mois" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="nombreHeures" class="control-label"></label>
+                        <input asp-for="nombreHeures" type="number" class="form-control" />
+                        <span asp-validation-for="nombreHeures" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="tauxHoraire" class="control-label"></label>
+                        <input asp-for="tauxHoraire" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="tauxHoraire" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="montantTotal" class="control-label"></label>
+                        <input asp-for="montantTotal" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="montantTotal" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="montantVerse" class="control-label"></label>
+                        <input asp-for="montantVerse" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="montantVerse" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="dateVersement" class="control-label"></label>
+                        <input asp-for="dateVersement" type="date" class="form-control" />
+                        <span asp-validation-for="dateVersement" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="statut" class="control-label"></label>
+                <select asp-for="statut" class="form-control">
+                    <option value="">Sélectionner un statut</option>
+                    <option value="En attente">En attente</option>
+                    <option value="Payé">Payé</option>
+                    <option value="Annulé">Annulé</option>
+                </select>
+                <span asp-validation-for="statut" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="observations" class="control-label"></label>
+                <textarea asp-for="observations" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="observations" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

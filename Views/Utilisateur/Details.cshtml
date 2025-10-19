@@ -1,0 +1,26 @@
+﻿@model pySeance7TAHI.Models.Utilisateur
+
+<h2>Consultation d'un utilisateur</h2>
+
+<div class="card p-3 shadow-sm">
+    <p><strong>Login :</strong> @Model.UserLogin</p>
+    <p><strong>Mot de passe :</strong> @Model.UserPassword</p>
+    <p><strong>Nom :</strong> @Model.UserName</p>
+    <p><strong>Prénom :</strong> @Model.UserSurname</p>
+    <p><strong>Photo :</strong></p>
+    @if (!string.IsNullOrEmpty(Model.UserPhotoUrl))
+    {
+        <img src="@Model.UserPhotoUrl" alt="Photo utilisateur" width="150" class="rounded shadow" />
+    }
+    else
+    {
+        <p><em>Aucune photo enregistrée</em></p>
+    }
+    <p><strong>Dernière modification :</strong> @Model.ModifDate</p>
+    <p><strong>Modifié par :</strong> @Model.ModifUser</p>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.UtilisateurId" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+</div>

@@ -1,0 +1,112 @@
+@model pySeance7TAHI.Models.Evaluation
+
+@{
+    ViewData["Title"] = "Modifier l'Évaluation";
+}
+
+<h1>Modifier l'Évaluation</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuMatricule" class="control-label"></label>
+                        <input asp-for="etuMatricule" class="form-control" />
+                        <span asp-validation-for="etuMatricule" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="matCode" class="control-label"></label>
+                        <input asp-for="matCode" class="form-control" />
+                        <span asp-validation-for="matCode" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="ensMatricule" class="control-label"></label>
+                        <input asp-for="ensMatricule" class="form-control" />
+                        <span asp-validation-for="ensMatricule" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="anAcadem" class="control-label"></label>
+                        <input asp-for="anAcadem" class="form-control" />
+                        <span asp-validation-for="anAcadem" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="typeEvaluation" class="control-label"></label>
+                        <select asp-for="typeEvaluation" class="form-control">
+                            <option value="">Sélectionner un type</option>
+                            <option value="CC">Contrôle Continu (CC)</option>
+                            <option value="TP">Travaux Pratiques (TP)</option>
+                            <option value="Examen">Examen</option>
+                            <option value="Projet">Projet</option>
+                            <option value="Oral">Oral</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                        <span asp-validation-for="typeEvaluation" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="dateEvaluation" class="control-label"></label>
+                        <input asp-for="dateEvaluation" type="date" class="form-control" />
+                        <span asp-validation-for="dateEvaluation" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="note" class="control-label"></label>
+                        <input asp-for="note" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="note" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="noteMax" class="control-label"></label>
+                        <input asp-for="noteMax" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="noteMax" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="commentaires" class="control-label"></label>
+                <textarea asp-for="commentaires" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="commentaires" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <div class="form-check">
+                    <input asp-for="noteDefinitive" class="form-check-input" />
+                    <label asp-for="noteDefinitive" class="form-check-label">
+                        @Html.DisplayNameFor(model => model.noteDefinitive)
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

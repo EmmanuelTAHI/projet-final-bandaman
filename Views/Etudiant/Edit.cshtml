@@ -1,0 +1,112 @@
+@model pySeance7TAHI.Models.Etudiant
+
+@{
+    ViewData["Title"] = "Modifier l'Étudiant";
+}
+
+<h1>Modifier l'Étudiant</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="etuMatricule" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuMatricule" class="control-label"></label>
+                        <input asp-for="etuMatricule" class="form-control" readonly />
+                        <span asp-validation-for="etuMatricule" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuClasseActuel" class="control-label"></label>
+                        <input asp-for="etuClasseActuel" class="form-control" />
+                        <span asp-validation-for="etuClasseActuel" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuNom" class="control-label"></label>
+                        <input asp-for="etuNom" class="form-control" />
+                        <span asp-validation-for="etuNom" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuPrenom" class="control-label"></label>
+                        <input asp-for="etuPrenom" class="form-control" />
+                        <span asp-validation-for="etuPrenom" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuDateNaiss" class="control-label"></label>
+                        <input asp-for="etuDateNaiss" type="date" class="form-control" />
+                        <span asp-validation-for="etuDateNaiss" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuEmail" class="control-label"></label>
+                        <input asp-for="etuEmail" class="form-control" />
+                        <span asp-validation-for="etuEmail" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuWhatsAppNum" class="control-label"></label>
+                        <input asp-for="etuWhatsAppNum" class="form-control" />
+                        <span asp-validation-for="etuWhatsAppNum" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuUrgenceNum" class="control-label"></label>
+                        <input asp-for="etuUrgenceNum" class="form-control" />
+                        <span asp-validation-for="etuUrgenceNum" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuMoyAnGen" class="control-label"></label>
+                        <input asp-for="etuMoyAnGen" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="etuMoyAnGen" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuSoldeCourantDu" class="control-label"></label>
+                        <input asp-for="etuSoldeCourantDu" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="etuSoldeCourantDu" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="etuPhotoFaciale" class="control-label"></label>
+                <input asp-for="etuPhotoFaciale" class="form-control" />
+                <span asp-validation-for="etuPhotoFaciale" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

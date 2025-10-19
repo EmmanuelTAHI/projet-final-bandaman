@@ -1,0 +1,25 @@
+﻿@model Categorie
+
+<h2>Modification d'une catégorie</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="CategorieId" />
+    <div class="form-group">
+        <label asp-for="CatCode"></label>
+        <input asp-for="CatCode" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="CatDesignation"></label>
+        <input asp-for="CatDesignation" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="CatDescription"></label>
+        <input asp-for="CatDescription" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="ModifUser"></label>
+        <input asp-for="ModifUser" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Mettre à jour</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

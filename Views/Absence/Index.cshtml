@@ -1,0 +1,48 @@
+@model IEnumerable<pySeance7TAHI.Models.Absence>
+
+@{
+    ViewData["Title"] = "Liste des Absences";
+}
+
+<h1>Liste des Absences</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouvelle Absence</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Étudiant</th>
+            <th>Date Absence</th>
+            <th>Cours</th>
+            <th>Type</th>
+            <th>Justifiée</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Etudiant.etuNom) @Html.DisplayFor(modelItem => item.Etudiant.etuPrenom)</td>
+            <td>@item.dateAbsence.ToString("dd/MM/yyyy")</td>
+            <td>@Html.DisplayFor(modelItem => item.Cours.Matiere.matDesignation)</td>
+            <td>@Html.DisplayFor(modelItem => item.typeAbsence)</td>
+            <td>
+                @if (item.absenceJustifiee)
+                {
+                    <span class="badge bg-success">Oui</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Non</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

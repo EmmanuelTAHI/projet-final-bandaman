@@ -1,0 +1,62 @@
+@model pySeance7TAHI.Models.Matiere
+
+@{
+    ViewData["Title"] = "Nouvelle Matière";
+}
+
+<h1>Nouvelle Matière</h1>
+
+<h4>Matière</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="matCode" class="control-label"></label>
+                <input asp-for="matCode" class="form-control" />
+                <span asp-validation-for="matCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="matDesignation" class="control-label"></label>
+                <input asp-for="matDesignation" class="form-control" />
+                <span asp-validation-for="matDesignation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="matDescription" class="control-label"></label>
+                <textarea asp-for="matDescription" class="form-control"></textarea>
+                <span asp-validation-for="matDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="matCoefficient" class="control-label"></label>
+                <input asp-for="matCoefficient" class="form-control" />
+                <span asp-validation-for="matCoefficient" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="matVolumeHoraire" class="control-label"></label>
+                <input asp-for="matVolumeHoraire" class="form-control" />
+                <span asp-validation-for="matVolumeHoraire" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="classeCode" class="control-label"></label>
+                <select asp-for="classeCode" class="form-control" asp-items="ViewBag.classeCode">
+                    <option value="">-- Sélectionner une classe --</option>
+                </select>
+                <span asp-validation-for="classeCode" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="matActif" /> @Html.DisplayNameFor(model => model.matActif)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Créer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

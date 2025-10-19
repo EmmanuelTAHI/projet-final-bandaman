@@ -1,0 +1,75 @@
+@model pySeance7TAHI.Models.Inscription
+
+@{
+    ViewData["Title"] = "Modifier l'Inscription";
+}
+
+<h1>Modifier l'Inscription</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="etuMatricule" class="control-label"></label>
+                        <input asp-for="etuMatricule" class="form-control" />
+                        <span asp-validation-for="etuMatricule" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="classeCode" class="control-label"></label>
+                        <input asp-for="classeCode" class="form-control" />
+                        <span asp-validation-for="classeCode" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="anAcadem" class="control-label"></label>
+                        <input asp-for="anAcadem" class="form-control" />
+                        <span asp-validation-for="anAcadem" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="datelnscrip" class="control-label"></label>
+                        <input asp-for="datelnscrip" type="date" class="form-control" />
+                        <span asp-validation-for="datelnscrip" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="TotalScolarite" class="control-label"></label>
+                        <input asp-for="TotalScolarite" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="TotalScolarite" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="totalRegle" class="control-label"></label>
+                        <input asp-for="totalRegle" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="totalRegle" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

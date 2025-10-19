@@ -1,0 +1,76 @@
+@model pySeance7TAHI.Models.Cours
+
+@{
+    ViewData["Title"] = "Nouveau Cours";
+}
+
+<h1>Nouveau Cours</h1>
+
+<h4>Cours</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="matCode" class="control-label">Matière</label>
+                <select asp-for="matCode" class="form-control" asp-items="ViewBag.matCode">
+                    <option value="">-- Sélectionner une matière --</option>
+                </select>
+                <span asp-validation-for="matCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ensMatricule" class="control-label">Enseignant</label>
+                <select asp-for="ensMatricule" class="form-control" asp-items="ViewBag.ensMatricule">
+                    <option value="">-- Sélectionner un enseignant --</option>
+                </select>
+                <span asp-validation-for="ensMatricule" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="classeCode" class="control-label">Classe</label>
+                <select asp-for="classeCode" class="form-control" asp-items="ViewBag.classeCode">
+                    <option value="">-- Sélectionner une classe --</option>
+                </select>
+                <span asp-validation-for="classeCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="dateCours" class="control-label"></label>
+                <input asp-for="dateCours" class="form-control" type="date" />
+                <span asp-validation-for="dateCours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="heureDebut" class="control-label"></label>
+                <input asp-for="heureDebut" class="form-control" type="time" />
+                <span asp-validation-for="heureDebut" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="heureFin" class="control-label"></label>
+                <input asp-for="heureFin" class="form-control" type="time" />
+                <span asp-validation-for="heureFin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="salle" class="control-label"></label>
+                <input asp-for="salle" class="form-control" />
+                <span asp-validation-for="salle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="contenuCours" class="control-label"></label>
+                <textarea asp-for="contenuCours" class="form-control"></textarea>
+                <span asp-validation-for="contenuCours" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="coursRealise" /> @Html.DisplayNameFor(model => model.coursRealise)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Créer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

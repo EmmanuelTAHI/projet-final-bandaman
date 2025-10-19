@@ -1,0 +1,33 @@
+﻿@model List<Categorie>
+
+<h2>Liste des catégories</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Ajouter catégorie</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Désignation</th>
+            <th>Date modif</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CatCode</td>
+                <td>@item.CatDesignation</td>
+                <td>@item.ModifDate.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-id="@item.CategorieId">Modifier</a> |
+                    <a class="btn btn-outline-secondary btn-sm" asp-action="Details" asp-route-id="@item.CategorieId">Détails</a> |
+                    <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@item.CategorieId">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

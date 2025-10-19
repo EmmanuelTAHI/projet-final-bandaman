@@ -1,0 +1,41 @@
+@model pySeance7TAHI.Models.Filiere
+
+@{
+    ViewData["Title"] = "Créer une Filière";
+}
+
+<h1>Créer une Filière</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="filiCode" class="control-label"></label>
+                <input asp-for="filiCode" class="form-control" />
+                <span asp-validation-for="filiCode" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="filiDesignation" class="control-label"></label>
+                <input asp-for="filiDesignation" class="form-control" />
+                <span asp-validation-for="filiDesignation" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="filiDescription" class="control-label"></label>
+                <textarea asp-for="filiDescription" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="filiDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Créer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

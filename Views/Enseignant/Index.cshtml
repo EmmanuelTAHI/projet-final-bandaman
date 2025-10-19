@@ -1,0 +1,78 @@
+@model IEnumerable<pySeance7TAHI.Models.Enseignant>
+
+@{
+    ViewData["Title"] = "Liste des Enseignants";
+}
+
+<h1>Liste des Enseignants</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouvel Enseignant</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ensMatricule)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ensNom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ensPrenom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ensEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ensSpecialite)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ensGrade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ensActif)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ensMatricule)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ensNom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ensPrenom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ensEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ensSpecialite)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ensGrade)
+            </td>
+            <td>
+                @if (item.ensActif)
+                {
+                    <span class="badge bg-success">Actif</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Inactif</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ensMatricule" class="btn btn-sm btn-warning">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.ensMatricule" class="btn btn-sm btn-info">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.ensMatricule" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

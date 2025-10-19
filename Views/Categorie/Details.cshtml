@@ -1,0 +1,14 @@
+﻿@model Categorie
+
+<h2>Consultation d'une catégorie</h2>
+
+<div>
+    <p><strong>Code :</strong> @Model.CatCode</p>
+    <p><strong>Désignation :</strong> @Model.CatDesignation</p>
+    <p><strong>Description :</strong> @Model.CatDescription</p>
+    <p><strong>Dernière modification :</strong> @Model.ModifDate</p>
+    <p><strong>Utilisateur :</strong> @Model.ModifUser</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.CategorieId" class="btn btn-warning">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

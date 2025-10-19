@@ -1,0 +1,95 @@
+@model IEnumerable<pySeance7TAHI.Models.Honoraire>
+
+@{
+    ViewData["Title"] = "Liste des Honoraires";
+}
+
+<h1>Liste des Honoraires</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouvel Honoraire</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ensMatricule)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.anAcadem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.mois)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.nombreHeures)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.tauxHoraire)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.montantTotal)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.statut)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ensMatricule)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.anAcadem)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.mois)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombreHeures)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.tauxHoraire)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.montantTotal)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.statut))
+                {
+                    @if (item.statut == "Payé")
+                    {
+                        <span class="badge bg-success">@item.statut</span>
+                    }
+                    else if (item.statut == "En attente")
+                    {
+                        <span class="badge bg-warning">@item.statut</span>
+                    }
+                    else if (item.statut == "Annulé")
+                    {
+                        <span class="badge bg-danger">@item.statut</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@item.statut</span>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">Non défini</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+

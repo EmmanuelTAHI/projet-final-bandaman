@@ -1,0 +1,140 @@
+@model pySeance7TAHI.Models.Cours
+
+@{
+    ViewData["Title"] = "Détails du Cours";
+}
+
+<h1>Détails du Cours</h1>
+
+<div>
+    <h4>Cours</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.matCode)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.matCode)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ensMatricule)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ensMatricule)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.classeCode)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.classeCode)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.dateCours)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.dateCours)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.heureDebut)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.heureDebut)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.heureFin)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.heureFin)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.salle)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.salle))
+            {
+                @Html.DisplayFor(model => model.salle)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.contenuCours)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.contenuCours))
+            {
+                @Html.DisplayFor(model => model.contenuCours)
+            }
+            else
+            {
+                <span class="text-muted">Aucun contenu</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.observations)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.observations))
+            {
+                @Html.DisplayFor(model => model.observations)
+            }
+            else
+            {
+                <span class="text-muted">Aucune observation</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.coursRealise)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.coursRealise)
+            {
+                <span class="badge bg-success">Réalisé</span>
+            }
+            else
+            {
+                <span class="badge bg-warning">Non réalisé</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifUser)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.modifUser))
+            {
+                @Html.DisplayFor(model => model.modifUser)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifDate)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.modifDate.HasValue)
+            {
+                @Html.DisplayFor(model => model.modifDate)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>
+
+

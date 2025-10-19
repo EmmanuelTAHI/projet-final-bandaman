@@ -1,0 +1,47 @@
+@model IEnumerable<pySeance7TAHI.Models.Paiement>
+
+@{
+    ViewData["Title"] = "Liste des Paiements";
+}
+
+<h1>Liste des Paiements</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouveau Paiement</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Inscription</th>
+            <th>Montant</th>
+            <th>Type</th>
+            <th>Mode</th>
+            <th>Date Paiement</th>
+            <th>N° Reçu</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.inscription_id)</td>
+            <td>@item.montant.ToString("C")</td>
+            <td>@Html.DisplayFor(modelItem => item.type_paiement)</td>
+            <td>@Html.DisplayFor(modelItem => item.mode_paiement)</td>
+            <td>@item.date_paiement.ToString("dd/MM/yyyy")</td>
+            <td>@Html.DisplayFor(modelItem => item.numero_recu)</td>
+            <td>
+                <span class="badge @(item.statut == "Payé" ? "bg-success" : item.statut == "En attente" ? "bg-warning" : "bg-danger")">
+                    @Html.DisplayFor(modelItem => item.statut)
+                </span>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

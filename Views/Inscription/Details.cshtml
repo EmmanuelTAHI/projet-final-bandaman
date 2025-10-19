@@ -1,0 +1,88 @@
+@model pySeance7TAHI.Models.Inscription
+
+@{
+    ViewData["Title"] = "Détails de l'Inscription";
+}
+
+<h1>Détails de l'Inscription</h1>
+
+<div>
+    <h4>Inscription</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.etuMatricule)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.etuMatricule)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.classeCode)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.classeCode)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.anAcadem)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.anAcadem)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.datelnscrip)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.datelnscrip)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TotalScolarite)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TotalScolarite)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.totalRegle)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.totalRegle)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifUser)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.modifUser))
+            {
+                @Html.DisplayFor(model => model.modifUser)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.modifDate)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.modifDate.HasValue)
+            {
+                @Html.DisplayFor(model => model.modifDate)
+            }
+            else
+            {
+                <span class="text-muted">Non renseigné</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>
+
+

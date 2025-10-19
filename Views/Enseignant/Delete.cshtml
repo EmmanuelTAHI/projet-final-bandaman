@@ -1,0 +1,57 @@
+@model pySeance7TAHI.Models.Enseignant
+
+@{
+    ViewData["Title"] = "Supprimer l'Enseignant";
+}
+
+<h1>Supprimer l'Enseignant</h1>
+
+<h3>Êtes-vous sûr de vouloir supprimer cet enseignant ?</h3>
+<div>
+    <h4>Enseignant</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensMatricule)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensMatricule)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensNom)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensNom)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensPrenom)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensPrenom)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensEmail)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensEmail)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensSpecialite)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensSpecialite)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ensGrade)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ensGrade)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ensMatricule" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>

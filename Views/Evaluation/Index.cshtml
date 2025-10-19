@@ -1,0 +1,45 @@
+@model IEnumerable<pySeance7TAHI.Models.Evaluation>
+
+@{
+    ViewData["Title"] = "Liste des Évaluations";
+}
+
+<h1>Liste des Évaluations</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouvelle Évaluation</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Étudiant</th>
+            <th>Matière</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Note</th>
+            <th>Enseignant</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Etudiant.etuNom) @Html.DisplayFor(modelItem => item.Etudiant.etuPrenom)</td>
+            <td>@Html.DisplayFor(modelItem => item.Matiere.matDesignation)</td>
+            <td>@Html.DisplayFor(modelItem => item.typeEvaluation)</td>
+            <td>@item.dateEvaluation.ToString("dd/MM/yyyy")</td>
+            <td>
+                <span class="badge @(item.note >= 10 ? "bg-success" : "bg-danger")">
+                    @item.note/@item.noteMax
+                </span>
+            </td>
+            <td>@Html.DisplayFor(modelItem => item.Enseignant.ensNom)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
